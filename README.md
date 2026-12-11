@@ -81,3 +81,31 @@ The haptics scene demonstrates the features of the Haptics SDK. To run the scene
 *Kinesis Modules* - Demonstrate ISDK's Distance Grab feature
 
 *Kite Controller* - Demonstrates modulating haptics at runtime
+
+## Meta VR AI tooling
+
+With Node.js installed, run the current CLI and configure your AI agent:
+
+```sh
+npx -y metavr@latest init
+```
+
+Or install the native Meta VR CLI from the public installer:
+
+macOS / Linux:
+
+```sh
+curl -fsSL https://developers.meta.com/vr/install-cli/ | sh
+```
+
+Windows PowerShell:
+
+```powershell
+iwr -useb https://developers.meta.com/vr/install-cli/windows/ | iex
+```
+
+After a native install, run `metavr init` to configure your AI agent.
+
+The native CLI runs without Node.js. The project MCP entries in `.mcp.json`, `.cursor/mcp.json` still launch `npx -y metavr@latest`, so those entries require Node.js. `metavr init` sets up global agent configuration; it does not rewrite these project files. An `opencode.jsonc` containing only `instructions` does not define an MCP server entry.
+
+For a local native override, change only an existing `metavr` entry and preserve other client-specific fields (such as `type`, `enabled`, and `env`, if present). In `.mcp.json`, `.cursor/mcp.json`, set `command` to `"metavr"` and `args` to `["mcp", "server"]`. Use the executable on `PATH`, not an absolute host path. Keep the override local; the repository defaults remain `npx -y metavr@latest`.
