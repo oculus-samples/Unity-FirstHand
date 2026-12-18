@@ -1,4 +1,22 @@
-// Copyright (c) Meta Platforms, Inc. and affiliates.
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * All rights reserved.
+ *
+ * Licensed under the Oculus SDK License Agreement (the "License");
+ * you may not use the Oculus SDK except in compliance with the License,
+ * which is provided at the time of installation or download, or which
+ * otherwise accompanies this software in either electronic or hard copy form.
+ *
+ * You may obtain a copy of the License at
+ *
+ * https://developer.oculus.com/licenses/oculussdk/
+ *
+ * Unless required by applicable law or agreed to in writing, the Oculus SDK
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -75,7 +93,7 @@ namespace Oculus.Interaction.ComprehensiveSample
 
                 var dropInteractable = _returnDropZoneOverride ? _returnDropZoneOverride : _returnDropZone;
 
-                // if the item is in a dropzone grab it immediatly
+                // if the item is in a dropzone grab it immediately
                 if (_dropZoneInteractor.HasCandidate && _dropZoneInteractor.Candidate == dropInteractable)
                 {
                     _dropZoneInteractor.ForceSelect(dropInteractable);
@@ -94,7 +112,14 @@ namespace Oculus.Interaction.ComprehensiveSample
 
         private void OnDestroy()
         {
-            _dropZoneInteractor.WhenStateChanged -= UpdateDefaultDropZone;
+            if (_interactionTracker != null)
+            {
+                _interactionTracker.WhenChanged -= ReturnToDefault;
+            }
+            if (_dropZoneInteractor != null)
+            {
+                _dropZoneInteractor.WhenStateChanged -= UpdateDefaultDropZone;
+            }
         }
 
         private void UpdateDefaultDropZone(InteractorStateChangeArgs _)
@@ -107,6 +132,8 @@ namespace Oculus.Interaction.ComprehensiveSample
         {
             if (_interactionTracker.TimesSelected < _minTimesSelected) return false;
             if (_interactionTracker.SelectingInteractors.Count > 0) return false;
+            if (_interactionTracker.Interactors.Count > 0) return false;
+
             if (_dropZoneInteractor.HasSelectedInteractable) return false;
             if (!_dropZoneInteractor.isActiveAndEnabled) return false;
             return true;

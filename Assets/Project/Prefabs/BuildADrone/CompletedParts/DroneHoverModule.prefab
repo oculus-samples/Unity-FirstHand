@@ -521,6 +521,7 @@ MonoBehaviour:
   _rigidbody: {fileID: 0}
   _kinematicWhileSelected: 1
   _throwWhenUnselected: 1
+  _forceKinematicDisabled: 0
 --- !u!54 &1353111715859389571
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -528,10 +529,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9053943749559075001}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -787,19 +788,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.41651312
+      value: -0.10953322
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.41651312
+      value: 0.69857174
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.5714165
+      value: 0.6985718
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.5714165
+      value: -0.10953326
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -826,7 +827,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8837081054863524708, guid: f002f4f08686de144afc59108a79324a, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 963359966685612121}
     m_RemovedComponents: []
@@ -878,6 +879,32 @@ MonoBehaviour:
     - {x: 0.09111303, y: -0.0040712543, z: -0.02812931, w: 0.9954348}
     - {x: 0.037616443, y: -0.042937703, z: -0.013286037, w: -0.99828094}
     - {x: -0.00064475136, y: 0.04917055, z: -0.024018828, w: -0.99850136}
+  _targetHandPose:
+    _handedness: 0
+    _fingersFreedom: 0200000002000000010000000100000000000000
+    _jointRotations:
+    - {x: 0.15125918, y: 0.4770902, z: -0.8530282, w: 0.14781311}
+    - {x: 0.15717837, y: 0.08287727, z: -0.07677476, w: -0.98108727}
+    - {x: 0.17241415, y: 0.04398673, z: -0.09625732, w: 0.9793228}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.020066522, y: 0.018137392, z: 0.031113094, w: -0.99914986}
+    - {x: -0.2604064, y: 0.00022413695, z: -0.026813058, w: -0.96512675}
+    - {x: -0.36819184, y: 0.017478088, z: -0.026255654, w: -0.9292148}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.05183568, y: 0.0514659, z: -0.00906646, w: -0.99728745}
+    - {x: -0.33268583, y: 0.00036979647, z: -0.012046255, w: -0.9429608}
+    - {x: 0.22119212, y: 0.006294548, z: 0.034051612, w: 0.97461534}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.049813602, y: 0.12310341, z: -0.053159513, w: -0.98971635}
+    - {x: 0.16383421, y: 0.002570115, z: 0.03365012, w: 0.98591053}
+    - {x: 0.35110122, y: 0.028357456, z: -0.007705888, w: 0.93587637}
+    - {x: -0.018311827, y: 0.14034277, z: -0.2070359, w: -0.9680418}
+    - {x: 0.028129315, y: 0.004071217, z: -0.09111303, w: 0.99543494}
+    - {x: 0.013286039, y: 0.042937737, z: -0.037616447, w: -0.998281}
+    - {x: -0.02401883, y: 0.049170583, z: -0.000644752, w: 0.9985014}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!4 &5030640904563006456 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}

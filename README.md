@@ -25,9 +25,9 @@ git clone https://github.com/oculus-samples/Unity-FirstHand.git
 ```
 
 All of the actual project files are in Assets/Project. This folder includes all scripts and assets to run the sample, excluding those that are part of the Interaction SDK.
-The project includes v68 of the Oculus SDK, including the Interaction SDK.
+The project uses Meta XR SDK packages including Interaction SDK 207. See [`Packages/manifest.json`](Packages/manifest.json) for direct package requirements and [`Packages/packages-lock.json`](Packages/packages-lock.json) for resolved versions.
 
-To run the sample, open the project folder in *Unity 2022.3.22f1* or newer **(Unity 6+ Recommended)** and load the [Assets/Project/Scenes/Level/FirstLoad](Assets/Project/Scenes/Level/FirstLoad.unity) scene.
+To run the sample, open the project in *Unity 6000.3.29f1* and load the [Assets/Project/Scenes/Level/FirstLoad](Assets/Project/Scenes/Level/FirstLoad.unity) scene.
 
 ## Scenes
 

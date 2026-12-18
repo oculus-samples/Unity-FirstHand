@@ -23,6 +23,7 @@ Material:
   disabledShaderPasses:
   - DepthOnly
   - SHADOWCASTER
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -64,11 +65,13 @@ Material:
     - _ContentMultiplier: 4.4
     - _Cull: 2
     - _DstBlend: 10
+    - _DstBlendAlpha: 10
     - _HubPortalMode: 0
     - _QueueControl: 0
     - _QueueOffset: -1
     - _Rotation: -14.56
     - _SrcBlend: 5
+    - _SrcBlendAlpha: 1
     - _Surface: 1
     - _ZTest: 4
     - _ZWrite: 0
@@ -79,6 +82,7 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _RotateAxis: {r: 1.42, g: 1, b: -0.07, a: 0}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!114 &651193251972851563
 MonoBehaviour:
   m_ObjectHideFlags: 11
@@ -91,4 +95,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  version: 7
+  version: 10

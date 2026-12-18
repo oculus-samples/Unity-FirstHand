@@ -309,7 +309,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7cfb1f9629da4494ac0840f3a3cfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 886626942}
   _fingerFeatureStateProvider: {fileID: 5057758138689702268}
   _shapes:
   - {fileID: 11400000, guid: 94b09f7c199275345a1c586405c2e247, type: 2}
@@ -955,7 +954,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7cfb1f9629da4494ac0840f3a3cfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 1856022265}
   _fingerFeatureStateProvider: {fileID: 8200943929996122661}
   _shapes:
   - {fileID: 11400000, guid: 94b09f7c199275345a1c586405c2e247, type: 2}
@@ -1222,6 +1220,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1574,6 +1573,14 @@ MonoBehaviour:
   _handJointId: 0
   _localPositionOffset: {x: 0.08, y: -0.03, z: 0}
   _rotationOffset: {x: 0, y: 0, z: 0, w: 1}
+  _jointId: 0
+  _posOffset: {x: 0, y: 0, z: 0}
+  _rotOffset: {x: 0, y: 0, z: 0, w: 1}
+  _useLegacyOrientation: 0
+  _mirrorOffsetsForLeftHand: 1
+  _freezeRotationX: 0
+  _freezeRotationY: 0
+  _freezeRotationZ: 0
 --- !u!1 &1989754085396522246
 GameObject:
   m_ObjectHideFlags: 0
@@ -1906,6 +1913,14 @@ MonoBehaviour:
   _handJointId: 0
   _localPositionOffset: {x: 0.08, y: -0.03, z: 0}
   _rotationOffset: {x: 0, y: 0, z: 0, w: 1}
+  _jointId: 0
+  _posOffset: {x: 0, y: 0, z: 0}
+  _rotOffset: {x: 0, y: 0, z: 0, w: 1}
+  _useLegacyOrientation: 0
+  _mirrorOffsetsForLeftHand: 1
+  _freezeRotationX: 0
+  _freezeRotationY: 0
+  _freezeRotationZ: 0
 --- !u!1 &3053448294978180561
 GameObject:
   m_ObjectHideFlags: 0
@@ -2734,7 +2749,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7cfb1f9629da4494ac0840f3a3cfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 6573657854134302068}
   _fingerFeatureStateProvider: {fileID: 8200943929996122661}
   _shapes:
   - {fileID: 11400000, guid: 39864bb774e48204f912eca54582950c, type: 2}
@@ -2750,7 +2764,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6f9440d09721c849864899e8986e219, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 6573657854134302068}
   _transformFeatureStateProvider: {fileID: 5325597623289378675}
   _transformFeatureConfigs:
     _values:
@@ -4437,7 +4450,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7cfb1f9629da4494ac0840f3a3cfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 4954406022030845128}
   _fingerFeatureStateProvider: {fileID: 5057758138689702268}
   _shapes:
   - {fileID: 11400000, guid: 39864bb774e48204f912eca54582950c, type: 2}
@@ -4453,7 +4465,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6f9440d09721c849864899e8986e219, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 4954406022030845128}
   _transformFeatureStateProvider: {fileID: 101591484757123698}
   _transformFeatureConfigs:
     _values:
@@ -4592,7 +4603,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7cfb1f9629da4494ac0840f3a3cfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 1797478754540309376}
   _fingerFeatureStateProvider: {fileID: 8200943929996122661}
   _shapes:
   - {fileID: 11400000, guid: f7fee2024dcde9242ad8c427b4bd720c, type: 2}
@@ -4608,7 +4618,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6f9440d09721c849864899e8986e219, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 1797478754540309376}
   _transformFeatureStateProvider: {fileID: 5325597623289378675}
   _transformFeatureConfigs:
     _values:
@@ -5017,7 +5026,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7cfb1f9629da4494ac0840f3a3cfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 72807253330118142}
   _fingerFeatureStateProvider: {fileID: 5057758138689702268}
   _shapes:
   - {fileID: 11400000, guid: afd47b460decf9e4b80aac7bd35566af, type: 2}
@@ -5033,7 +5041,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6f9440d09721c849864899e8986e219, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hand: {fileID: 72807253330118142}
   _transformFeatureStateProvider: {fileID: 101591484757123698}
   _transformFeatureConfigs:
     _values:
@@ -5308,11 +5315,11 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3511094492665569602, guid: 1c519f4a5f667fc4bb5b515081a81dc0, type: 3}
-      propertyPath: _exitColliders.Array.data[0]
+      propertyPath: '_exitColliders.Array.data[0]'
       value: 
       objectReference: {fileID: 5736017964656307818}
     - target: {fileID: 3511094492665569602, guid: 1c519f4a5f667fc4bb5b515081a81dc0, type: 3}
-      propertyPath: _entryColliders.Array.data[0]
+      propertyPath: '_entryColliders.Array.data[0]'
       value: 
       objectReference: {fileID: 5736017964656307818}
     - target: {fileID: 4315543421433125378, guid: 1c519f4a5f667fc4bb5b515081a81dc0, type: 3}
@@ -7809,7 +7816,7 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5744087794552329625, guid: dfb9ac761e26deb47a80d1b562fce705, type: 3}
-      propertyPath: m_Animations.Array.data[1]
+      propertyPath: 'm_Animations.Array.data[1]'
       value: 
       objectReference: {fileID: 7400000, guid: 697b9bd3a9f4b2e4287e06e8ff0da81d, type: 2}
     - target: {fileID: 6748825381359250709, guid: dfb9ac761e26deb47a80d1b562fce705, type: 3}
@@ -8753,7 +8760,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &5736017964435455788
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8767,6 +8774,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -9480,7 +9488,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &135275202
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9494,6 +9502,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -9952,7 +9961,7 @@ PrefabInstance:
     m_TransformParent: {fileID: 3071612754095174944}
     m_Modifications:
     - target: {fileID: 247889435317790555, guid: 50728dbe6110a614ebbf4226e77c421a, type: 3}
-      propertyPath: _audioClips.Array.data[0]
+      propertyPath: '_audioClips.Array.data[0]'
       value: 
       objectReference: {fileID: 8300000, guid: 1e2c0ceb5315f2e45af0dd2c34ffe511, type: 3}
     - target: {fileID: 832729857389148358, guid: 50728dbe6110a614ebbf4226e77c421a, type: 3}
@@ -9984,7 +9993,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 832729857389148358, guid: 50728dbe6110a614ebbf4226e77c421a, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 3845128581113492306}
     - target: {fileID: 832729857389148358, guid: 50728dbe6110a614ebbf4226e77c421a, type: 3}
@@ -10268,11 +10277,11 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3511094492665569602, guid: 1c519f4a5f667fc4bb5b515081a81dc0, type: 3}
-      propertyPath: _exitColliders.Array.data[0]
+      propertyPath: '_exitColliders.Array.data[0]'
       value: 
       objectReference: {fileID: 5736017964656307818}
     - target: {fileID: 3511094492665569602, guid: 1c519f4a5f667fc4bb5b515081a81dc0, type: 3}
-      propertyPath: _entryColliders.Array.data[0]
+      propertyPath: '_entryColliders.Array.data[0]'
       value: 
       objectReference: {fileID: 5736017964656307818}
     - target: {fileID: 4315543421433125378, guid: 1c519f4a5f667fc4bb5b515081a81dc0, type: 3}

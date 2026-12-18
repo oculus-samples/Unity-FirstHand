@@ -4805,7 +4805,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &6793658769063325881
 ParticleSystemRenderer:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4821,6 +4821,11 @@ ParticleSystemRenderer:
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4842,9 +4847,11 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -4876,7 +4883,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
-  m_MaskInteraction: 0
 --- !u!114 &212907757906046052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9819,7 +9825,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &1700946182601310877
 ParticleSystemRenderer:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9835,6 +9841,11 @@ ParticleSystemRenderer:
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -9856,9 +9867,11 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -9890,7 +9903,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
-  m_MaskInteraction: 0
 --- !u!1 &8657458185776046734
 GameObject:
   m_ObjectHideFlags: 0
@@ -10225,7 +10237,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &3963975486367093336
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -10239,6 +10251,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -10312,19 +10325,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.5248028
+      value: 0.5472132
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.7335332
+      value: 0.26921338
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.2490735
+      value: -0.19497007
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.352808
+      value: -0.7681593
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -10355,7 +10368,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8837081054863524708, guid: f002f4f08686de144afc59108a79324a, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 4071727538523478257}
     m_RemovedComponents: []
@@ -10410,6 +10423,32 @@ MonoBehaviour:
     - {x: 0.08743538, y: 0.022198264, z: -0.07647135, w: 0.9929826}
     - {x: -0.05454988, y: 0.034300134, z: -0.188577, w: 0.9799421}
     - {x: 0.0066935313, y: -0.04865629, z: -0.15542433, w: 0.9866261}
+  _targetHandPose:
+    _handedness: 1
+    _fingersFreedom: 0100000001000000010000000100000001000000
+    _jointRotations:
+    - {x: 0.01360159, y: 0.38050547, z: -0.6202061, w: -0.685839}
+    - {x: 0.10248097, y: 0.06130306, z: -0.08298548, w: 0.98937005}
+    - {x: 0.119634725, y: -0.04887488, z: 0.09457353, w: 0.98709416}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.13749215, y: -0.050638724, z: 0.037510213, w: 0.9884962}
+    - {x: 0.31810793, y: -0.0013487414, z: -0.02634742, w: 0.94768745}
+    - {x: 0.10674644, y: 0.024164645, z: -0.018683491, w: 0.9938171}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.14059463, y: 0.0020157995, z: -0.008413681, w: 0.9900295}
+    - {x: 0.30237255, y: 0.0007080671, z: -0.012429538, w: 0.95310867}
+    - {x: 0.24561231, y: -0.009724375, z: -0.040722087, w: 0.96846366}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.11404304, y: 0.057710588, z: -0.056788854, w: 0.99017113}
+    - {x: 0.2062585, y: -0.0040334538, z: -0.037795056, w: 0.9777592}
+    - {x: 0.3134748, y: -0.030384129, z: 0.0007004385, w: 0.94911015}
+    - {x: 0.018311795, y: 0.14034282, z: -0.20703603, w: 0.9680417}
+    - {x: 0.07647136, y: 0.022198241, z: 0.087435395, w: 0.9929827}
+    - {x: 0.18857701, y: 0.03430016, z: -0.054549884, w: 0.97994214}
+    - {x: 0.15542434, y: -0.048656262, z: 0.0066935364, w: 0.9866262}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!114 &6524204488516574200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10543,7 +10582,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3244121158094200794, guid: 2c682e5b7634d114690d6ce5f8d1b374, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 572312953237550635}
     - target: {fileID: 3944172649046852112, guid: 2c682e5b7634d114690d6ce5f8d1b374, type: 3}
@@ -10806,7 +10845,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3285184608181992356, guid: 7acf0f41ff144ed4aacbafea5d165868, type: 3}
-      propertyPath: _interactableFilters.Array.data[0]
+      propertyPath: '_interactableFilters.Array.data[0]'
       value: 
       objectReference: {fileID: 6924047360147438778}
     - target: {fileID: 3467977290946323267, guid: 7acf0f41ff144ed4aacbafea5d165868, type: 3}
@@ -10818,7 +10857,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3467977290946323267, guid: 7acf0f41ff144ed4aacbafea5d165868, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 4071727538523478257}
     - target: {fileID: 4628995347487987586, guid: 7acf0f41ff144ed4aacbafea5d165868, type: 3}
@@ -11066,6 +11105,7 @@ MonoBehaviour:
       AxisRange:
         Min: 1
         Max: 1
+  _resetScaleResponsivenessOnConstraintOvershoot: 0
 --- !u!4 &5031273626255957504 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 771681229902279439, guid: 7acf0f41ff144ed4aacbafea5d165868, type: 3}
@@ -11166,19 +11206,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.70706874
+      value: 0.6304351
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.60352135
+      value: 0.20117128
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.18450116
+      value: -0.36951107
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.31902218
+      value: -0.6523368
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -11209,7 +11249,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8837081054863524708, guid: f002f4f08686de144afc59108a79324a, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 5026541202118334988}
     m_RemovedComponents: []
@@ -11287,6 +11327,32 @@ MonoBehaviour:
     - {x: 0.080907255, y: 0.039896663, z: -0.28130707, w: 0.95536834}
     - {x: -0.062466834, y: 0.015813353, z: -0.48148435, w: 0.8740828}
     - {x: 0.017830754, y: -0.04576351, z: -0.3807186, w: 0.9233857}
+  _targetHandPose:
+    _handedness: 1
+    _fingersFreedom: 0100000001000000010000000100000001000000
+    _jointRotations:
+    - {x: -0.0822268, y: 0.4817411, z: -0.6148816, w: -0.6189387}
+    - {x: 0.23778358, y: 0.049288005, z: -0.09063864, w: 0.96582323}
+    - {x: 0.42197686, y: -0.016888622, z: 0.10510795, w: 0.90033484}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.47400367, y: -0.034353394, z: 0.052831374, w: 0.878265}
+    - {x: 0.46614283, y: -0.0055616144, z: -0.025788983, w: 0.88431615}
+    - {x: 0.5320004, y: 0.013515863, z: -0.027392019, w: 0.8461931}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.4803659, y: -0.0010774842, z: -0.00858445, w: 0.8770257}
+    - {x: 0.5144745, y: -0.0021838392, z: -0.012256662, w: 0.85741544}
+    - {x: 0.40632224, y: -0.01649063, z: -0.03848269, w: 0.9127702}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.4304286, y: 0.036059245, z: -0.07249288, w: 0.8989861}
+    - {x: 0.47648016, y: -0.014642406, z: -0.03507619, w: 0.8783633}
+    - {x: 0.52552617, y: -0.029388916, z: 0.0077446103, w: 0.85023457}
+    - {x: 0.018311795, y: 0.14034282, z: -0.20703603, w: 0.9680417}
+    - {x: 0.2813071, y: 0.039896674, z: 0.080907285, w: 0.95536846}
+    - {x: 0.4814844, y: 0.015813287, z: -0.06246682, w: 0.8740828}
+    - {x: 0.38071862, y: -0.045763474, z: 0.017830731, w: 0.92338586}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!1001 &7667408447337547300
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11467,7 +11533,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &4540379395518926639
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -11481,6 +11547,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -11540,19 +11607,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.15288626
+      value: 0.5193652
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.0037589374
+      value: -0.57855296
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.6653112
+      value: -0.5140493
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.7307344
+      value: 0.36233917
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -11583,7 +11650,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8837081054863524708, guid: f002f4f08686de144afc59108a79324a, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 8846980484295662606}
     m_RemovedComponents: []
@@ -11661,6 +11728,32 @@ MonoBehaviour:
     - {x: 0.080907255, y: 0.039896663, z: -0.28130707, w: 0.95536834}
     - {x: -0.062466834, y: 0.015813353, z: -0.48148435, w: 0.8740828}
     - {x: 0.017830754, y: -0.04576351, z: -0.3807186, w: 0.9233857}
+  _targetHandPose:
+    _handedness: 0
+    _fingersFreedom: 0100000001000000010000000100000001000000
+    _jointRotations:
+    - {x: 0.0822268, y: 0.4817411, z: -0.6148816, w: 0.6189387}
+    - {x: -0.23778358, y: 0.049288005, z: -0.09063864, w: -0.96582323}
+    - {x: 0.42197686, y: 0.016888581, z: -0.10510793, w: 0.9003349}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.47400364, y: 0.03435335, z: -0.05283133, w: 0.87826496}
+    - {x: 0.46614286, y: 0.0055616987, z: 0.025789006, w: 0.8843162}
+    - {x: -0.5320004, y: 0.013515863, z: -0.027392019, w: -0.8461931}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.48036587, y: 0.0010775685, z: 0.0085844705, w: 0.8770256}
+    - {x: 0.5144745, y: 0.0021838392, z: 0.012256662, w: 0.8574154}
+    - {x: 0.40632227, y: 0.01649063, z: 0.038482666, w: 0.9127702}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.4304286, y: 0.036059245, z: -0.07249288, w: -0.8989861}
+    - {x: 0.47648016, y: 0.0146423215, z: 0.03507619, w: 0.8783633}
+    - {x: 0.52552617, y: 0.029388873, z: -0.0077445894, w: 0.85023457}
+    - {x: -0.018311795, y: 0.14034282, z: -0.20703603, w: -0.9680417}
+    - {x: -0.28130707, y: 0.039896674, z: 0.08090728, w: -0.95536834}
+    - {x: -0.4814844, y: 0.015813287, z: -0.06246682, w: -0.8740828}
+    - {x: 0.38071862, y: 0.045763474, z: -0.017830774, w: 0.92338574}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!1001 &8317298456127879581
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11691,19 +11784,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.18329331
+      value: -0.16610628
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.2503972
+      value: 0.70761395
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.817424
+      value: 0.5202214
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.485307
+      value: -0.4483981
       objectReference: {fileID: 0}
     - target: {fileID: 5467560727215416997, guid: f002f4f08686de144afc59108a79324a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -11734,7 +11827,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8837081054863524708, guid: f002f4f08686de144afc59108a79324a, type: 3}
-      propertyPath: _handGrabPoses.Array.data[0]
+      propertyPath: '_handGrabPoses.Array.data[0]'
       value: 
       objectReference: {fileID: 572312953237550635}
     m_RemovedComponents: []
@@ -11794,6 +11887,32 @@ MonoBehaviour:
     - {x: 0.08855742, y: 0.017183855, z: -0.019808885, w: 0.99572587}
     - {x: -0.05454988, y: 0.034300134, z: -0.188577, w: 0.9799421}
     - {x: 0.0066935313, y: -0.04865629, z: -0.15542433, w: 0.9866261}
+  _targetHandPose:
+    _handedness: 0
+    _fingersFreedom: 0100000001000000010000000100000001000000
+    _jointRotations:
+    - {x: -0.1326628, y: 0.48256263, z: -0.5445855, w: 0.6730235}
+    - {x: -0.10248097, y: 0.06130306, z: -0.08298548, w: -0.98937005}
+    - {x: 0.11963474, y: 0.048874795, z: -0.09457355, w: 0.98709416}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.13749215, y: 0.05063877, z: -0.0375102, w: 0.98849624}
+    - {x: 0.31810796, y: 0.0013486992, z: 0.02634742, w: 0.94768745}
+    - {x: -0.10674644, y: 0.024164645, z: -0.018683491, w: -0.9938171}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.14059463, y: 0.0020157995, z: -0.008413681, w: -0.9900295}
+    - {x: -0.30237255, y: 0.0007080671, z: -0.012429538, w: -0.95310867}
+    - {x: 0.2456123, y: 0.009724375, z: 0.0407221, w: 0.96846366}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.11404304, y: 0.057710588, z: -0.056788854, w: -0.99017113}
+    - {x: 0.20625848, y: 0.004033538, z: 0.037795056, w: 0.97775906}
+    - {x: 0.3134748, y: 0.030384129, z: -0.000700428, w: 0.94911015}
+    - {x: -0.018311795, y: 0.14034282, z: -0.20703603, w: -0.9680417}
+    - {x: -0.019808887, y: 0.017183904, z: 0.08855744, w: -0.99572587}
+    - {x: -0.18857703, y: 0.03430016, z: -0.05454989, w: -0.97994226}
+    - {x: 0.15542436, y: 0.048656307, z: -0.0066935313, w: 0.9866262}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!114 &8814018937047983429
 MonoBehaviour:
   m_ObjectHideFlags: 0

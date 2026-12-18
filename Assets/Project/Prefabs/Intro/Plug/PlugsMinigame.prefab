@@ -105,6 +105,7 @@ MonoBehaviour:
   _rigidbody: {fileID: 0}
   _kinematicWhileSelected: 1
   _throwWhenUnselected: 1
+  _forceKinematicDisabled: 0
 --- !u!114 &849949017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,7 +124,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 849949018}
   _rigidbody: {fileID: 849949016}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -153,10 +153,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 849949013}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -306,6 +306,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -327,9 +332,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &3552848356634698362
 GameObject:
@@ -459,6 +466,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -480,9 +492,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &3552848357977633634
 GameObject:
@@ -563,10 +577,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3898683179967715317}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -799,6 +813,7 @@ MonoBehaviour:
   _rigidbody: {fileID: 0}
   _kinematicWhileSelected: 1
   _throwWhenUnselected: 1
+  _forceKinematicDisabled: 0
 --- !u!114 &4218530647725091542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -817,7 +832,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 4218530647725091541}
   _rigidbody: {fileID: 4218530647725091543}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -847,10 +861,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4218530647725091538}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -931,10 +945,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5374372237901459335}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -1917,7 +1931,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8790300841881520058, guid: 2c962e1b35f59624394fd3e92afd3f1c, type: 3}
-      propertyPath: _tags.Array.data[0]
+      propertyPath: '_tags.Array.data[0]'
       value: SquarePlugDropZone
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -2006,7 +2020,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8790300841881520058, guid: 2c962e1b35f59624394fd3e92afd3f1c, type: 3}
-      propertyPath: _tags.Array.data[0]
+      propertyPath: '_tags.Array.data[0]'
       value: SquarePlugDropZone
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -2095,7 +2109,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8790300841881520058, guid: 2c962e1b35f59624394fd3e92afd3f1c, type: 3}
-      propertyPath: _tags.Array.data[0]
+      propertyPath: '_tags.Array.data[0]'
       value: CirclePlugDropZone
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -2128,7 +2142,7 @@ PrefabInstance:
     m_TransformParent: {fileID: 3552848357371724255}
     m_Modifications:
     - target: {fileID: 150988295, guid: 86ca7e9027bb3d34697bc42a8957d94d, type: 3}
-      propertyPath: _requireTags.Array.data[0]
+      propertyPath: '_requireTags.Array.data[0]'
       value: SquarePlugDropZone
       objectReference: {fileID: 0}
     - target: {fileID: 203722430, guid: 86ca7e9027bb3d34697bc42a8957d94d, type: 3}
@@ -2232,7 +2246,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7499375303319794178, guid: 86ca7e9027bb3d34697bc42a8957d94d, type: 3}
-      propertyPath: _interactableFilters.Array.data[0]
+      propertyPath: '_interactableFilters.Array.data[0]'
       value: 
       objectReference: {fileID: 3552848357519497560}
     m_RemovedComponents: []
@@ -2474,7 +2488,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8790300841881520058, guid: 2c962e1b35f59624394fd3e92afd3f1c, type: 3}
-      propertyPath: _tags.Array.data[0]
+      propertyPath: '_tags.Array.data[0]'
       value: CirclePlugDropZone
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -2927,7 +2941,7 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1574563854142017205, guid: 61e41af08b996984da0934c4cb122316, type: 3}
-      propertyPath: m_Animations.Array.data[1]
+      propertyPath: 'm_Animations.Array.data[1]'
       value: 
       objectReference: {fileID: 7400000, guid: c5628a8ba98fbe048a91dd60ea6d222e, type: 2}
     - target: {fileID: 1574563854142017206, guid: 61e41af08b996984da0934c4cb122316, type: 3}
@@ -4777,7 +4791,7 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1574563854142017205, guid: 61e41af08b996984da0934c4cb122316, type: 3}
-      propertyPath: m_Animations.Array.data[1]
+      propertyPath: 'm_Animations.Array.data[1]'
       value: 
       objectReference: {fileID: 7400000, guid: c5628a8ba98fbe048a91dd60ea6d222e, type: 2}
     - target: {fileID: 1574563854142017206, guid: 61e41af08b996984da0934c4cb122316, type: 3}
@@ -6667,7 +6681,7 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1574563854142017205, guid: 61e41af08b996984da0934c4cb122316, type: 3}
-      propertyPath: m_Animations.Array.data[1]
+      propertyPath: 'm_Animations.Array.data[1]'
       value: 
       objectReference: {fileID: 7400000, guid: c5628a8ba98fbe048a91dd60ea6d222e, type: 2}
     - target: {fileID: 1574563854142017206, guid: 61e41af08b996984da0934c4cb122316, type: 3}
@@ -8133,7 +8147,7 @@ PrefabInstance:
     m_TransformParent: {fileID: 3552848356634698365}
     m_Modifications:
     - target: {fileID: 150988295, guid: 86ca7e9027bb3d34697bc42a8957d94d, type: 3}
-      propertyPath: _requireTags.Array.data[0]
+      propertyPath: '_requireTags.Array.data[0]'
       value: CirclePlugDropZone
       objectReference: {fileID: 0}
     - target: {fileID: 203722430, guid: 86ca7e9027bb3d34697bc42a8957d94d, type: 3}
@@ -8241,7 +8255,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7499375303319794178, guid: 86ca7e9027bb3d34697bc42a8957d94d, type: 3}
-      propertyPath: _interactableFilters.Array.data[0]
+      propertyPath: '_interactableFilters.Array.data[0]'
       value: 
       objectReference: {fileID: 8415595091240168740}
     m_RemovedComponents: []
@@ -8847,7 +8861,7 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1574563854142017205, guid: 61e41af08b996984da0934c4cb122316, type: 3}
-      propertyPath: m_Animations.Array.data[1]
+      propertyPath: 'm_Animations.Array.data[1]'
       value: 
       objectReference: {fileID: 7400000, guid: c5628a8ba98fbe048a91dd60ea6d222e, type: 2}
     - target: {fileID: 1574563854142017206, guid: 61e41af08b996984da0934c4cb122316, type: 3}

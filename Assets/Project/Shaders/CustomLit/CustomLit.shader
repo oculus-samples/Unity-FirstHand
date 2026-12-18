@@ -113,10 +113,9 @@ Shader "Custom Lit"
             Blend[_SrcBlend][_DstBlend], OneMinusDstAlpha One
             ZWrite[_ZWrite]
             Cull[_Cull]
-            AlphaToMask[_AlphaToMask]
 
             HLSLPROGRAM
-            #pragma target 2.0
+            #pragma target 3.0
 
             #pragma vertex vert
             #pragma fragment frag
@@ -138,12 +137,16 @@ Shader "Custom Lit"
             #pragma shader_feature_local_fragment _SPECULAR_SETUP
 
             // -------------------------------------
-            // Universal Pipeline keywords
-            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX
-            #pragma multi_compile _ EVALUATE_SH_MIXED EVALUATE_SH_VERTEX
+            // REQUIRED: Universal Pipeline Keywords for Unity 6 Additional Lights
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fragment _ _LIGHT_LAYERS
+            
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
-
 
             // -------------------------------------
             // Unity defined keywords
@@ -155,6 +158,10 @@ Shader "Custom Lit"
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #pragma multi_compile_fog
             #pragma multi_compile_fragment _ DEBUG_DISPLAY
+
+            // GPU Instancing and VR Multiview support
+            #pragma multi_compile_instancing
+            #pragma multi_compile_fragment _ _MULTIVIEW_PRAGMA
 
             #pragma shader_feature _SH_SPECULAR
             #pragma multi_compile_fragment _ DISSOLVE_TEXTURE_ON
@@ -169,11 +176,12 @@ Shader "Custom Lit"
 
             #define EFFECT_INPUTS_INCLUDED
             #include "../Includes/Dissolve.hlsl"
-            //#include "../Includes/TilingOffsetCombine.hlsl"
             #include "../Includes/SnapZoneHighlight.hlsl"
             #include "../Includes/HandInterference.hlsl"
 
-            float _AlphaMultiplier;
+            //CBUFFER_START(UnityPerMaterial)
+            half _AlphaMultiplier;
+            //CBUFFER_END
 
             struct Attributes
             {
@@ -195,11 +203,12 @@ Shader "Custom Lit"
                 #if _NORMALMAP
                 half4 tangentWS                 : TEXCOORD3; 
                 #endif
-                half4 fogFactorAndVertexLight   : TEXCOORD4; // x: fogFactor, yzw: vertex LightMode
+                half4 fogFactorAndVertexLight   : TEXCOORD4;
                 DECLARE_LIGHTMAP_OR_SH(staticLightmapUV, vertexSH, 5);
 
                 half4 viewDirAndHandDistance    : TEXCOORD6;
                 half4 color                     : TEXCOORD7;
+                float4 shadowCoord              : TEXCOORD8;
 
                 float4 positionCS               : SV_POSITION;
                 UNITY_VERTEX_INPUT_INSTANCE_ID   
@@ -238,21 +247,15 @@ Shader "Custom Lit"
 #else
                 half3 vertexLight = VertexLighting(vertexInput.positionWS, normalInput.normalWS);
 #endif
-
                 half fogFactor = ComputeFogFactor(vertexInput.positionCS.z);
-    
                 output.uv.xy = TRANSFORM_TEX(input.texcoord, _BaseMap);
                 output.uv.zw = input.staticLightmapUV;
-
-                // already normalized from normal transform to WS.
                 output.normalWS = normalInput.normalWS;
-                
 #if _NORMALMAP
                 real sign = input.tangentOS.w * GetOddNegativeScale();
                 half4 tangentWS = half4(normalInput.tangentWS.xyz, sign);
                 output.tangentWS = tangentWS;
 #endif
-
 #if HANDINTERFERENCE_ON
                 half3 toHand;
                 half toHandDistance;
@@ -263,73 +266,94 @@ Shader "Custom Lit"
                 output.viewDirAndHandDistance.w = 0.0;
 #endif
                 output.viewDirAndHandDistance.xyz = GetWorldSpaceNormalizeViewDir(vertexInput.positionWS);
-    
                 OUTPUT_LIGHTMAP_UV(input.staticLightmapUV, unity_LightmapST, output.staticLightmapUV);
-
                 OUTPUT_SH(output.normalWS.xyz, output.vertexSH);
                 output.fogFactorAndVertexLight = half4(fogFactor, vertexLight);
-
                 output.positionWS = vertexInput.positionWS;
-
                 output.positionCS = vertexInput.positionCS;
-
+                // Unity 6 shadow parsing requirement
+                output.shadowCoord = GetShadowCoord(vertexInput);
                 return output;
             }
-            
+
             void CustomInitializeInputData(Varyings input, half3 normalTS, out InputData inputData)
             {
                 inputData = (InputData)0;
-
                 inputData.positionWS = input.positionWS;
-
-                half3 viewDirWS = input.viewDirAndHandDistance.xyz;// GetWorldSpaceNormalizeViewDir(input.positionWS);
-
-            #if defined(_NORMALMAP)
-                float sgn = input.tangentWS.w;      // should be either +1 or -1
+#if defined(_NORMALMAP)
+                float sgn = input.tangentWS.w;
                 float3 bitangent = sgn * cross(input.normalWS.xyz, input.tangentWS.xyz);
                 half3x3 tangentToWorld = half3x3(input.tangentWS.xyz, bitangent.xyz, input.normalWS.xyz);
-
                 inputData.tangentToWorld = tangentToWorld;
                 inputData.normalWS = TransformTangentToWorld(normalTS, tangentToWorld);
-            #else
+#else
                 inputData.normalWS = input.normalWS;
-            #endif
-
-                //inputData.normalWS = NormalizeNormalPerPixel(inputData.normalWS);
-                inputData.viewDirectionWS = viewDirWS;
+#endif
+                inputData.normalWS = normalize(inputData.normalWS);
+                inputData.viewDirectionWS = input.viewDirAndHandDistance.xyz;
+                // Initialize screen UVs cleanly for Unity 6 Render Graph tile lookups
+                float4 screenPos = ComputeScreenPos(TransformWorldToHClip(inputData.positionWS));
+                inputData.normalizedScreenSpaceUV = screenPos.xy / max(screenPos.w, 0.0001);
+                inputData.shadowCoord = input.shadowCoord;
                 inputData.bakedGI = SAMPLE_GI(input.staticLightmapUV, input.vertexSH, inputData.normalWS);
                 inputData.fogCoord = InitializeInputDataFog(float4(input.positionWS, 1.0), input.fogFactorAndVertexLight.x);
                 inputData.vertexLighting = input.fogFactorAndVertexLight.yzw;
             }
 
-            
             half4 CustomUniversalFragmentPBR(InputData inputData, SurfaceData surfaceData)
             {
-                bool specularHighlightsOff = true;
                 BRDFData brdfData;
-
-                // NOTE: can modify "surfaceData"...
                 InitializeBRDFData(surfaceData, brdfData);
 
                 AmbientOcclusionFactor aoFactor = CreateAmbientOcclusionFactor(inputData, surfaceData);
-
                 LightingData lightingData = CreateLightingData(inputData, surfaceData);
 
+                // Fetch Unity 6 light layers for this mesh renderer
+                uint meshRenderingLayers = GetMeshRenderingLayer();
+
+                // Global Illumination
                 lightingData.giColor = GlobalIllumination(brdfData, (BRDFData)0, surfaceData.clearCoatMask,
                                                           inputData.bakedGI, aoFactor.indirectAmbientOcclusion, inputData.positionWS,
                                                           inputData.normalWS, inputData.viewDirectionWS, inputData.normalizedScreenSpaceUV);
 
+                // Correct Main Light signature for modern URP / Unity 6
+                half4 shadowMask = half4(1, 1, 1, 1); 
+                Light mainLight = GetMainLight(inputData, shadowMask, aoFactor);
+                
+#if defined(_LIGHT_LAYERS)
+                if (IsMatchingLightLayer(mainLight.layerMask, meshRenderingLayers))
+#endif
+                {
+                    lightingData.mainLightColor += LightingPhysicallyBased(brdfData, (BRDFData)0, mainLight, inputData.normalWS, inputData.viewDirectionWS, surfaceData.clearCoatMask, false);
+                }
 
-                #if defined(_ADDITIONAL_LIGHTS_VERTEX)
+#if defined(_ADDITIONAL_LIGHTS)
+                uint pixelLightCount = GetAdditionalLightsCount();
+#if USE_FORWARD_PLUS
+                for (uint lightIndex = 0; lightIndex < min(pixelLightCount, MAX_VISIBLE_LIGHTS); ++lightIndex)
+#else
+                for (uint lightIndex = 0; lightIndex < pixelLightCount; ++lightIndex)
+#endif
+                {
+                    Light light = GetAdditionalLight(lightIndex, inputData.positionWS, shadowMask);
+#if defined(_LIGHT_LAYERS)
+                    if (IsMatchingLightLayer(light.layerMask, meshRenderingLayers))
+#endif
+                    {
+                        lightingData.additionalLightsColor += LightingPhysicallyBased(brdfData, (BRDFData)0, light, inputData.normalWS, inputData.viewDirectionWS, surfaceData.clearCoatMask, false);
+                    }
+                }
+#endif
+
+#if defined(_ADDITIONAL_LIGHTS_VERTEX)
                 lightingData.vertexLightingColor += inputData.vertexLighting * brdfData.diffuse;
-                #endif
+#endif
 
-            #if REAL_IS_HALF
-                // Clamp any half.inf+ to HALF_MAX
+#if REAL_IS_HALF
                 return min(CalculateFinalColor(lightingData, surfaceData.alpha), HALF_MAX);
-            #else
+#else
                 return CalculateFinalColor(lightingData, surfaceData.alpha);
-            #endif
+#endif
             }
 
             half4 frag (Varyings input) : SV_Target
@@ -348,30 +372,24 @@ Shader "Custom Lit"
                 surfaceData.emission += dissolvePlane.xyz + dissolveTex.xyz;
                 surfaceData.alpha = _VERTEX_COLOR ? surfaceData.alpha * input.color.a : surfaceData.alpha;
                 surfaceData.alpha *= _AlphaMultiplier;
-
 #if _DETAIL_OVERLAY
-                half4 tex = SAMPLE_TEXTURE2D(_DetailUV2, sampler_DetailUV2, input.uv.zw);// tex2D(_DetailUV2, input.uv.zw);
+                half4 tex = SAMPLE_TEXTURE2D(_DetailUV2, sampler_DetailUV2, input.uv.zw);
                 surfaceData.albedo = surfaceData.albedo * 2 * tex.rgb;
 #endif
-
 #if HANDINTERFERENCE_ON
                 surfaceData.albedo.b += input.viewDirAndHandDistance.w * 0.5;
 #endif
-
 #if _UNLIT
                 return half4(surfaceData.albedo + surfaceData.emission, surfaceData.alpha);
 #endif
-
                 InputData inputData;
                 CustomInitializeInputData(input, surfaceData.normalTS, inputData);
-
                 half4 color = CustomUniversalFragmentPBR(inputData, surfaceData);
                 color.rgb = MixFog(color.rgb, inputData.fogCoord);
                 color.a = OutputAlpha(color.a, IsSurfaceTypeTransparent(_Surface));
-
                 return color;
             }
-            ENDHLSL
+        ENDHLSL
         }
     }
 }

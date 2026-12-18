@@ -1,4 +1,22 @@
-// Copyright (c) Meta Platforms, Inc. and affiliates.
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * All rights reserved.
+ *
+ * Licensed under the Oculus SDK License Agreement (the "License");
+ * you may not use the Oculus SDK except in compliance with the License,
+ * which is provided at the time of installation or download, or which
+ * otherwise accompanies this software in either electronic or hard copy form.
+ *
+ * You may obtain a copy of the License at
+ *
+ * https://developer.oculus.com/licenses/oculussdk/
+ *
+ * Unless required by applicable law or agreed to in writing, the Oculus SDK
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 using Oculus.Interaction.Input;
 using UnityEngine;
@@ -27,6 +45,14 @@ namespace Oculus.Interaction.ComprehensiveSample
             "between this and the joint is less than this this transform wont move")]
         private float _dragDistance = 0;
 
+        private static readonly Vector3 LEFT_LEGACY_ROTATION = new Vector3(180, 90, 0);
+        private static readonly Vector3 RIGHT_LEGACY_ROTATION = new Vector3(0, -90, 0);
+
+        public static Quaternion LegacyRotation(Quaternion rotation, Handedness hand)
+        {
+            return rotation * Quaternion.Euler(hand == Handedness.Left ? LEFT_LEGACY_ROTATION : RIGHT_LEGACY_ROTATION);
+        }
+
         private Pose _offset;
 
         private void Awake()
@@ -43,13 +69,16 @@ namespace Oculus.Interaction.ComprehensiveSample
         public void UpdatePose()
         {
             Profiler.BeginSample("GloveJointTracker.GetJointPose");
-            if (!Hand.GetJointPose(_source.joint, out var pose))
+            HandJointId joint = HandTranslationUtils.OVRHandJointToOpenXR((int)_source.joint);
+            if (!Hand.GetJointPose(joint, out var pose))
             {
                 //transform.position = Vector3.down * 1000;
                 Profiler.EndSample();
                 return;
             }
             Profiler.EndSample();
+
+            pose.rotation = LegacyRotation(pose.rotation, Hand.Handedness);
 
             if (Hand.Handedness == Handedness.Left)
             {
@@ -75,7 +104,9 @@ namespace Oculus.Interaction.ComprehensiveSample
         [System.Serializable]
         struct Track
         {
-            public HandJointId joint;
+            [SerializeField]
+            public Input.Compatibility.OVR.HandJointId joint;
+
             [Optional]
             public Transform offsetSource;
 

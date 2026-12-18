@@ -46,6 +46,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -1704830913935404459, guid: ad9efb2ede623b443a853c3030979197, type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -140,7 +141,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4523683152138732057}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 925ef87c5bafc37469a2f7ec825dee4b, type: 3}
+  m_Script: {fileID: 11500000, guid: 534d30deaed66f84abb00a194cde7dee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _audioSource: {fileID: -8924209625636196532}
@@ -160,6 +161,8 @@ MonoBehaviour:
   _loop: 1
   _chanceToPlay: 100
   _playOnStart: 0
+  _fadeIn: 0
+  _fadeOut: 0
 --- !u!114 &2042246215800007067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192,6 +195,8 @@ MonoBehaviour:
   volumetricRadius: 0
   earlyReflectionsSendDb: 0
   reverbReach: 0.5
+  occlusionIntensity: 1
   directivityIntensity: 1
   directivityPattern: 0
   directSoundEnabled: 1
+  mediumAbsorption: 1

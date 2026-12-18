@@ -46,6 +46,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -5332634552305468688, guid: ad9efb2ede623b443a853c3030979197, type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.8
   m_Pitch: 1
@@ -144,7 +145,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _audioSource: {fileID: -8924209625636196532}
-  _audioClips: []
+  _audioClips:
+  - {fileID: 8300000, guid: e9cf5826b555840449e65fc7a4ddb55a, type: 3}
   _volume: 0.7
   _volumeRandomization:
     _useRandomRange: 0
@@ -191,6 +193,8 @@ MonoBehaviour:
   volumetricRadius: 0
   earlyReflectionsSendDb: 0
   reverbReach: 0.5
+  occlusionIntensity: 1
   directivityIntensity: 1
   directivityPattern: 0
   directSoundEnabled: 1
+  mediumAbsorption: 1

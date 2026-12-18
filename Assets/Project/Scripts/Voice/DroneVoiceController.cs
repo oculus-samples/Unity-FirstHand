@@ -1,4 +1,22 @@
-// Copyright (c) Meta Platforms, Inc. and affiliates.
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * All rights reserved.
+ *
+ * Licensed under the Oculus SDK License Agreement (the "License");
+ * you may not use the Oculus SDK except in compliance with the License,
+ * which is provided at the time of installation or download, or which
+ * otherwise accompanies this software in either electronic or hard copy form.
+ *
+ * You may obtain a copy of the License at
+ *
+ * https://developer.oculus.com/licenses/oculussdk/
+ *
+ * Unless required by applicable law or agreed to in writing, the Oculus SDK
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 using Oculus.Voice;
 using Oculus.VoiceSDK.Utilities;
@@ -33,15 +51,46 @@ namespace Oculus.Interaction.ComprehensiveSample
 
         public bool IsListening => _isListening;
 
+        private bool _isAppFocused = true;
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            _isAppFocused = hasFocus;
+        }
+
         private void Start()
         {
             _appVoiceExperience.VoiceEvents.OnRequestCreated.AddListener(x => HandleVoiceEvent(true));
             _appVoiceExperience.VoiceEvents.OnRequestCompleted.AddListener(() => HandleVoiceEvent(false));
 
-            StartCoroutine(FixForBigFrameDrop());
-            IEnumerator FixForBigFrameDrop()
+            StartCoroutine(InitializeVoice());
+            IEnumerator InitializeVoice()
             {
                 yield return new WaitForSeconds(0.4f);
+
+                if (!MicPermissionsManager.HasMicPermission())
+                {
+                    bool grantedViaCallback = false;
+                    MicPermissionsManager.RequestMicPermission(_ => grantedViaCallback = true);
+
+                    yield return new WaitForSeconds(0.5f);
+
+                    Time.timeScale = 0.01f;
+
+                    float timeout = 15f;
+                    while (!grantedViaCallback && !MicPermissionsManager.HasMicPermission() && timeout > 0f)
+                    {
+                        if (_isAppFocused) timeout -= Time.unscaledDeltaTime;
+                        yield return null;
+                    }
+
+                    yield return new WaitUntil(() => _isAppFocused);
+
+                    Time.timeScale = 1f;
+
+                    yield return new WaitForSeconds(0.5f);
+                }
+
                 _appVoiceExperience.gameObject.SetActive(true);
                 yield return new WaitForSeconds(0.1f);
 
@@ -50,6 +99,10 @@ namespace Oculus.Interaction.ComprehensiveSample
                     _appVoiceExperience.Activate();
                     yield return new WaitForSeconds(0.1f);
                     _appVoiceExperience.Deactivate();
+                }
+                else
+                {
+                    Debug.LogWarning("Microphone permission denied or ignored. Skipping Voice SDK activation.");
                 }
 
                 _started = true;
